@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catering Manager - Setup Guide</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      line-height: 1.6;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 { color: #2563eb; border-bottom: 3px solid #2563eb; padding-bottom: 10px; }
+    h2 { color: #1e40af; margin-top: 30px; }
+    h3 { color: #1e3a8a; }
+    .step {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 5px;
+    }
+    .warning {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 5px;
+    }
+    .success {
+      background: #d1fae5;
+      border-left: 4px solid #10b981;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 5px;
+    }
+    code {
+      background: #1e293b;
+      color: #10b981;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+    }
+    .code-block {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 20px;
+      border-radius: 5px;
+      overflow-x: auto;
+      margin: 15px 0;
+    }
+    pre {
+      margin: 0;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+    }
+    .btn {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      margin: 5px;
+    }
+    .btn:hover { background: #1d4ed8; }
+    ol { counter-reset: item; list-style-type: none; padding-left: 0; }
+    ol li { counter-increment: item; margin: 15px 0; padding-left: 40px; position: relative; }
+    ol li:before {
+      content: counter(item);
+      background: #2563eb;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🍽️ Catering Manager - Complete Setup Guide</h1>
+    
+    <div class="success">
+      <strong>📱 Good News!</strong> This entire app is FREE to run and will work on all phones (iPhone & Android) like a real app!
+    </div>
+
+    <h2>📋 What You're Building</h2>
+    <p>A complete workforce management system with:</p>
+    <ul>
+      <li>✅ Job creation & management</li>
+      <li>✅ Staff management with hourly rates</li>
+      <li>✅ Messaging system (group chats & private DMs)</li>
+      <li>✅ Accept/decline job invitations</li>
+      <li>✅ Time tracking & travel expenses</li>
+      <li>✅ Installable on phones (works like a real app!)</li>
+    </ul>
+
+    <h2>🚀 Step 1: Create Supabase Account (5 minutes)</h2>
+    <div class="step">
+      <ol>
+        <li>
+          <strong>Go to Supabase:</strong><br>
+          <a href="https://supabase.com" target="_blank" class="btn">Open Supabase</a>
+        </li>
+        <li><strong>Click "Start your project"</strong> and sign up (use your email)</li>
+        <li>
+          <strong>Create a new project:</strong>
+          <ul>
+            <li>Name: "catering-manager" (or anything you like)</li>
+            <li>Database Password: Make it strong & SAVE IT!</li>
+            <li>Region: Choose one close to you (UK if you're in Scotland)</li>
+          </ul>
+        </li>
+        <li><strong>Wait 2-3 minutes</strong> for it to finish setting up</li>
+      </ol>
+    </div>
+
+    <h2>🔑 Step 2: Get Your API Keys (2 minutes)</h2>
+    <div class="step">
+      <ol>
+        <li>In your Supabase dashboard, click the <strong>⚙️ Settings</strong> icon (bottom left)</li>
+        <li>Click <strong>"API"</strong> in the settings menu</li>
+        <li>You'll see two important things:
+          <ul>
+            <li><strong>Project URL:</strong> Looks like <code>https://xxxxx.supabase.co</code></li>
+            <li><strong>anon public key:</strong> Long text starting with <code>eyJ...</code></li>
+          </ul>
+        </li>
+        <li><strong>KEEP THIS TAB OPEN</strong> - you'll need these values soon!</li>
+      </ol>
+    </div>
+
+    <div class="warning">
+      <strong>⚠️ Important:</strong> Don't share these keys publicly! They're like passwords for your database.
+    </div>
+
+    <h2>🗄️ Step 3: Set Up the Database (3 minutes)</h2>
+    <div class="step">
+      <ol>
+        <li>In Supabase, click <strong>"SQL Editor"</strong> on the left sidebar</li>
+        <li>Click <strong>"+ New Query"</strong></li>
+        <li><strong>I'll give you the SQL code separately</strong> - it's too long for here!</li>
+        <li>Paste the entire SQL code into the editor</li>
+        <li>Click <strong>"Run"</strong> (or press Ctrl+Enter)</li>
+        <li>You should see <strong>"Success. No rows returned"</strong> ✅</li>
+      </ol>
+    </div>
+
+    <h2>⚙️ Step 4: Configure Your App (2 minutes)</h2>
+    <div class="step">
+      <ol>
+        <li>Download the "catering-app" folder from Claude</li>
+        <li>Open the <code>app.js</code> file in Notepad (or any text editor)</li>
+        <li>Find these lines near the TOP (around line 10-15):
+          <div class="code-block">
+            <pre>const SUPABASE_URL = 'YOUR_SUPABASE_URL_HERE';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY_HERE';</pre>
+          </div>
+        </li>
+        <li>Replace them with YOUR actual values:
+          <div class="code-block">
+            <pre>const SUPABASE_URL = 'https://xxxxx.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOi...[your key]';</pre>
+          </div>
+        </li>
+        <li><strong>Save the file</strong></li>
+      </ol>
+    </div>
+
+    <h2>🌐 Step 5: Deploy Your App (5 minutes)</h2>
+    <div class="step">
+      <h3>Option A: Vercel (Recommended - Easiest)</h3>
+      <ol>
+        <li>
+          Go to Vercel:<br>
+          <a href="https://vercel.com" target="_blank" class="btn">Open Vercel</a>
+        </li>
+        <li>Sign up with GitHub, GitLab, or email</li>
+        <li>Click <strong>"Add New Project"</strong></li>
+        <li><strong>Drag and drop</strong> the entire "catering-app" folder</li>
+        <li>Click <strong>"Deploy"</strong></li>
+        <li>Wait 1-2 minutes... Done! 🎉</li>
+        <li>You'll get a URL like <code>your-app.vercel.app</code></li>
+      </ol>
+
+      <h3>Option B: Netlify (Also Easy)</h3>
+      <ol>
+        <li>
+          Go to Netlify:<br>
+          <a href="https://netlify.com" target="_blank" class="btn">Open Netlify</a>
+        </li>
+        <li>Sign up</li>
+        <li>Just <strong>drag the "catering-app" folder</strong> onto the Netlify page</li>
+        <li>Done! You'll get a URL like <code>your-app.netlify.app</code></li>
+      </ol>
+    </div>
+
+    <div class="success">
+      <strong>🎉 Your App is Live!</strong> You now have a professional catering management system running online!
+    </div>
+
+    <h2>📱 Step 6: Install on Phones</h2>
+    
+    <h3>iPhone/iPad:</h3>
+    <ol>
+      <li>Open the app URL in <strong>Safari</strong> (must be Safari!)</li>
+      <li>Tap the <strong>Share button</strong> (square with arrow)</li>
+      <li>Scroll down, tap <strong>"Add to Home Screen"</strong></li>
+      <li>Tap <strong>"Add"</strong></li>
+      <li>The app icon appears on your home screen! 📱</li>
+    </ol>
+
+    <h3>Android:</h3>
+    <ol>
+      <li>Open the app URL in <strong>Chrome</strong></li>
+      <li>Tap the <strong>menu (3 dots)</strong> in top right</li>
+      <li>Tap <strong>"Add to Home Screen"</strong></li>
+      <li>Tap <strong>"Add"</strong></li>
+      <li>The app icon appears on your home screen! 📱</li>
+    </ol>
+
+    <h2>👤 Step 7: Create Accounts</h2>
+    
+    <div class="warning">
+      <strong>IMPORTANT - Owner Account:</strong>
+      <ol>
+        <li>Open your app</li>
+        <li>Click "Sign Up"</li>
+        <li>Fill in your details</li>
+        <li><strong>✅ CHECK the "I am the business owner" box</strong></li>
+        <li>Create account</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <strong>Staff Accounts:</strong>
+      <ul>
+        <li>Share the app URL with your staff</li>
+        <li>They sign up normally (DON'T check owner box)</li>
+        <li>They get a staff dashboard automatically</li>
+      </ul>
+    </div>
+
+    <h2>✨ What You Can Do Now</h2>
+    <ul>
+      <li>✅ Create jobs (weddings, funerals, parties)</li>
+      <li>✅ Assign staff to jobs</li>
+      <li>✅ Staff accept/decline jobs</li>
+      <li>✅ Set individual hourly rates</li>
+      <li>✅ Track hours & calculate pay</li>
+      <li>✅ Add travel expenses</li>
+      <li>✅ Send messages & create group chats</li>
+      <li>✅ View staff contact details</li>
+    </ul>
+
+    <h2>💰 Cost Breakdown</h2>
+    <table style="width: 100%; border-collapse: collapse;">
+      <tr style="background: #eff6ff;">
+        <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Service</th>
+        <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Cost</th>
+        <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Notes</th>
+      </tr>
+      <tr>
+        <td style="padding: 10px; border: 1px solid #ddd;">Supabase (Database)</td>
+        <td style="padding: 10px; border: 1px solid #ddd;"><strong>FREE</strong></td>
+        <td style="padding: 10px; border: 1px solid #ddd;">Up to 50,000 users</td>
+      </tr>
+      <tr>
+        <td style="padding: 10px; border: 1px solid #ddd;">Vercel/Netlify (Hosting)</td>
+        <td style="padding: 10px; border: 1px solid #ddd;"><strong>FREE</strong></td>
+        <td style="padding: 10px; border: 1px solid #ddd;">Unlimited traffic</td>
+      </tr>
+      <tr>
+        <td style="padding: 10px; border: 1px solid #ddd;">Custom Domain (optional)</td>
+        <td style="padding: 10px; border: 1px solid #ddd;">£10-15/year</td>
+        <td style="padding: 10px; border: 1px solid #ddd;">Only if you want yourname.com</td>
+      </tr>
+      <tr style="background: #d1fae5; font-weight: bold;">
+        <td style="padding: 10px; border: 1px solid #ddd;">TOTAL</td>
+        <td style="padding: 10px; border: 1px solid #ddd;">£0</td>
+        <td style="padding: 10px; border: 1px solid #ddd;">100% Free for 50 users!</td>
+      </tr>
+    </table>
+
+    <h2>🆘 Troubleshooting</h2>
+    
+    <h3>Can't sign in?</h3>
+    <ul>
+      <li>Check you entered Supabase credentials correctly in app.js</li>
+      <li>Make sure the SQL script ran successfully</li>
+      <li>Try clearing browser cache</li>
+    </ul>
+
+    <h3>App looks broken?</h3>
+    <ul>
+      <li>Make sure you're using a modern browser (Chrome, Safari, Firefox)</li>
+      <li>Try hard refresh (Ctrl+Shift+R or Cmd+Shift+R)</li>
+      <li>Check it's being viewed over HTTPS (should be automatic on Vercel/Netlify)</li>
+    </ul>
+
+    <h3>Can't install to home screen?</h3>
+    <ul>
+      <li>iPhone: MUST use Safari browser</li>
+      <li>Android: Use Chrome for best results</li>
+      <li>Make sure you're accessing via the deployed URL (not opening the file locally)</li>
+    </ul>
+
+    <div class="success">
+      <h2>🎉 You're All Set!</h2>
+      <p>You now have a professional workforce management system that:</p>
+      <ul>
+        <li>✅ Costs nothing to run</li>
+        <li>✅ Works on all phones</li>
+        <li>✅ Handles unlimited jobs and staff</li>
+        <li>✅ Looks professional and modern</li>
+        <li>✅ Is secure and private</li>
+      </ul>
+      <p><strong>Share the URL with your aunt's staff and start managing!</strong></p>
+    </div>
+
+    <hr style="margin: 40px 0;">
+    
+    <p style="text-align: center; color: #64748b;">
+      Built with ❤️ for your aunt's catering business<br>
+      <small>Need help? All steps are documented above!</small>
+    </p>
+  </div>
+</body>
+</html>
